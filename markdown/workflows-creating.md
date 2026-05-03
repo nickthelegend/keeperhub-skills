@@ -1,0 +1,210 @@
+[Workflows](https://docs.keeperhub.com/workflows)
+
+There are several ways to create a KeeperHub workflow. The visual builder in the browser is the most direct path; for AI agents and terminal-driven workflows, you can also create them programmatically:
+- [Visual builder](https://docs.keeperhub.com/workflows/creating) (this guide): design workflows on a node canvas in the KeeperHub web app.
+- [MCP server](https://docs.keeperhub.com/ai-tools/mcp-server): AI agents call create_workflow over the Model Context Protocol to build workflows from natural language.
+- [Claude Code plugin](https://docs.keeperhub.com/ai-tools/claude-code-plugin): bundles the MCP server plus skills so you can ask Claude Code to “create a workflow that…” inside the terminal.
+- [kh CLI](https://docs.keeperhub.com/cli): scriptable workflow management for CI and headless environments.
+[Visual builder](https://docs.keeperhub.com/workflows/creating)
+[MCP server](https://docs.keeperhub.com/ai-tools/mcp-server)
+
+`create_workflow`
+
+[Claude Code plugin](https://docs.keeperhub.com/ai-tools/claude-code-plugin)
+[kh CLI](https://docs.keeperhub.com/cli)
+
+`kh`
+
+The rest of this page covers the visual builder.
+
+1. Click New Workflow at the top of the left sidebar
+2. Give the workflow a name and description in the Properties panel on the right (the panel has Properties, Code, and Runs tabs)
+3. The visual canvas opens with zoom controls and the AI assistant
+
+### Navigation
+- Zoom: Use the +/- buttons in the bottom-left, or scroll to zoom
+- Pan: Click and drag on empty canvas space to move around
+- Fit: Click the fit button to center all nodes in view
+
+### Top Toolbar
+[Import/Export](https://docs.keeperhub.com/workflows/import-export)
+
+Add nodes to your workflow using any of these methods:
+
+### Method 1: Toolbar Button
+Click the + button in the top toolbar to open the node picker.
+
+### Method 2: Context Menu
+Right-click anywhere on the canvas to open a context menu with node options.
+
+### Method 3: Edge Dragging
+Drag from an existing node’s output connector (the dot on the right side) to create a new connected node.
+
+## Connecting Nodes
+Nodes have connector points:
+- Input (left side): Receives data from previous nodes
+- Output (right side): Sends data to subsequent nodes
+To connect nodes:
+1. Click and hold on a node’s output connector
+2. Drag to another node’s input connector
+3. Release to create the connection
+Connections show the data flow direction with a curved line between nodes.
+
+## Configuring Nodes
+Click any node to open the configuration panel on the right side of the screen.
+
+### Trigger Configuration
+For trigger nodes, you’ll also configure:
+- Schedule: Interval for scheduled triggers (every 5 minutes, hourly, etc.)
+- Webhook URL: Provided URL for webhook triggers
+- Event Filter: Event signature for event triggers
+- Block Interval: Network and block interval for block triggers (e.g., every 10 blocks on Ethereum)
+
+### Condition Configuration
+Condition nodes evaluate expressions and branch the workflow into true and false paths. Use the Visual builder for point-and-click rule creation, or switch to Expression mode to write raw JavaScript expressions.
+
+#### Visual Builder
+Each rule has a left operand, an operator, and (for binary operators) a right operand. Operands accept literal values or template references like {{@nodeId:Label.field}}.
+
+`{{@nodeId:Label.field}}`
+
+Combine multiple rules with AND / OR logic toggles, and nest groups for complex conditions.
+
+#### Operators
+
+`==`
+
+`===`
+
+`!=`
+
+`!==`
+
+`>`
+
+`>=`
+
+`<`
+
+`<=`
+
+`contains`
+
+`startsWith`
+
+`endsWith`
+
+`matchesRegex`
+
+`isEmpty`
+
+`isNotEmpty`
+
+`exists`
+
+`doesNotExist`
+
+When to use soft vs strict equality: Use == (soft equals) when comparing values that may differ in type, such as a string "0" against a number 0. Use === (equals) when you need exact type matching. Most blockchain data arrives as strings, so soft equality is the default for new conditions.
+
+`==`
+
+`"0"`
+
+`0`
+
+`===`
+
+#### Expression Mode
+Expression mode allows you to write raw JavaScript condition expressions for advanced logic. In addition to the comparison and logical operators in the Visual Builder, you can use arithmetic operators for calculations:
+
+`+`
+
+`-`
+
+`*`
+
+`/`
+
+`%`
+
+`**`
+
+Example expressions:
+- {{@CheckBalance:Balance.value}} * 2 > 100 - Check if double the balance exceeds 100
+- {{@GetPrice:Price.usd}} ** 2 >= 10000 - Check if price squared is at least 10,000
+- ({{@GetAmount:Amount.wei}} / 1000000000000000000) >= 0.5 - Convert wei to ETH and check threshold
+- {{@GetRewards:Rewards.amount}} % 10 === 0 - Check if rewards are divisible by 10
+
+`{{@CheckBalance:Balance.value}} * 2 > 100`
+
+`{{@GetPrice:Price.usd}} ** 2 >= 10000`
+
+`({{@GetAmount:Amount.wei}} / 1000000000000000000) >= 0.5`
+
+`{{@GetRewards:Rewards.amount}} % 10 === 0`
+
+Expression mode also supports JavaScript methods, array indexing, and property access for complex logic.
+
+#### Dual Output Paths
+Condition nodes have two output handles:
+- true: downstream nodes connected here execute when the condition passes
+- false: downstream nodes connected here execute when the condition fails
+Connect different branches to each handle to create if/else logic in a single node.
+
+Before using certain node types, set up connections in your account:
+1. Click your profile icon in the top-right
+2. Select Connections
+3. Add connections for services you need:
+
+Web3 wallets
+Email providers
+Discord webhooks
+Slack workspaces
+
+4. Web3 wallets
+5. Email providers
+6. Discord webhooks
+7. Slack workspaces
+- Web3 wallets
+- Email providers
+- Discord webhooks
+- Slack workspaces
+
+### Enable Individual Nodes
+Each node has an Enabled toggle in its configuration panel. Disabled nodes are skipped during execution.
+
+### Test Your Workflow
+Click the green Run button to execute the workflow immediately. This is useful for testing before enabling scheduled execution.
+
+### Delete Nodes
+Click Delete in the node configuration panel to remove a node and its connections.
+
+## Saving Workflows
+- Workflows automatically save when you make changes
+- Use the Save button to force-save current state
+- Invalid configurations prevent saving until fixed
+- The Download button exports the workflow as JSON, which you can re-upload from the workflows list to clone or share. See [Import/Export](https://docs.keeperhub.com/workflows/import-export) for the format and use cases.
+[Import/Export](https://docs.keeperhub.com/workflows/import-export)
+
+## Using AI to Create Workflows
+The Ask AI… input at the bottom of the canvas lets you describe your automation in natural language:
+1. Click the input field or use the keyboard shortcut
+2. Describe what you want to automate
+3. The AI will suggest nodes and configurations
+4. Review and adjust the generated workflow
+
+- “Alert me on Discord when my wallet balance drops below 0.1 ETH”
+- “Every hour, check if a contract’s totalSupply changed and email me”
+- “When someone sends ETH to my wallet, log it to Slack”
+
+## Importing from the Hub
+If you’d rather start from a community template than build from scratch, see the [Hub](https://docs.keeperhub.com/workflows/hub).
+
+## Best Practices
+1. Test on Sepolia first: Use the testnet before deploying to Mainnet
+2. Name your nodes clearly: Use descriptive labels for easy understanding
+3. Start simple: Begin with one trigger and one action, then add complexity
+4. Check your connections: Ensure all required connections are configured before enabling
+5. Review the Run output: Check execution logs after running to verify behavior
+[Workflows](https://docs.keeperhub.com/workflows)
+[Import/Export](https://docs.keeperhub.com/workflows/import-export)
