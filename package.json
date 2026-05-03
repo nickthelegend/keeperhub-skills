@@ -1,0 +1,28 @@
+{
+  "name": "@nickthelegend/keeperhub-skills",
+  "version": "1.0.0",
+  "description": "Elite, production-grade agent skills for the KeeperHub Web3 automation platform. Comprehensive context for DeFi, Workflow Engineering, and Agentic Integration.",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nickthelegend/keeperhub-skills"
+  },
+  "keywords": [
+    "keeperhub",
+    "web3",
+    "automation",
+    "defi",
+    "ethereum",
+    "ai-agents",
+    "skills"
+  ],
+  "author": "nickthelegend",
+  "license": "MIT",
+  "files": [
+    "skills",
+    "markdown",
+    "README.md",
+    "index.js",
+    "index.json"
+  ]
+}

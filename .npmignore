@@ -1,0 +1,11 @@
+.github
+.git
+.gitignore
+.npmignore
+CONTRIBUTING.md
+ROADMAP.md
+AGENTS.md
+META.md
+SECURITY.md
+PULL_REQUEST_TEMPLATE.md
+ISSUE_TEMPLATE
